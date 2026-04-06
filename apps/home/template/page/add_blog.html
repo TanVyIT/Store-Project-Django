@@ -1,0 +1,21 @@
+{% extends "page/base.html" %}   
+
+{% block title %}Thêm bài viết{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h2 class="mb-3">Thêm bài viết</h2>
+
+    <form method="POST">
+        {% csrf_token %}
+        
+        <input type="text" name="title" placeholder="Tiêu đề"
+               class="form-control mb-3">
+
+        <textarea name="content" placeholder="Nội dung"
+                  class="form-control mb-3" rows="5"></textarea>
+
+        <button type="submit" class="btn btn-primary">Đăng bài</button>
+    </form>
+</div>
+{% endblock %}

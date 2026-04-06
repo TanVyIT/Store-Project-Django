@@ -1,0 +1,71 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+
+    <link rel="stylesheet" href="{% static 'css/bootstrap.min.css' %}" type="text/css">
+
+    <title>{% block title %}Blog Python{% endblock %}</title>
+
+    <style>
+        .header-logo {
+            max-height: 120px;
+            width: auto;
+        }
+
+        /* Style cho menu bên trái */
+        .sidebar-menu a {
+            display: block;
+            padding: 10px 0;
+            text-decoration: none;
+            color: #0d6efd;
+        }
+
+        .sidebar-menu a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+
+        <a href="/" style="text-decoration: none; color: inherit; display: block;">
+            <div class="row align-items-center justify-content-center mb-4 mt-3 text-center">
+                <div class="col-md-auto">
+                    <img src="{% static 'images/1.jpg' %}" class="img-fluid header-logo rounded" alt="Logo" />
+                </div>
+                <div class="col-md-auto">
+                    <h1 class="display-5" style="color: #4a4a4a;">Blog Làm từ Python Django</h1>
+                </div>
+            </div>
+        </a>
+        <hr style="margin-bottom: 30px;">
+
+        <div class="row">
+
+            <div class="col-md-2 sidebar-menu">
+                <a href="/thong-tin/">Thông tin cá nhân</a>
+
+                <a href="{% url 'blog_index' %}">Bài viết</a>
+
+                <a href="/lien-he/">Liên hệ</a>
+            </div>
+
+            <div class="col-md-10" style="padding-left: 30px;">
+                {% block content %}
+                {% endblock %}
+            </div>
+
+        </div>
+
+    </div>
+
+    <script src="{% static 'js/bootstrap.bundle.min.js' %}"></script>
+</body>
+
+</html>

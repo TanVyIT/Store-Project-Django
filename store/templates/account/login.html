@@ -1,0 +1,122 @@
+{% extends "store/home.html" %}
+{% load i18n %}
+
+{% block content %}
+<style>
+    .card-header-custom {
+        background-color: #2c3e50 !important; 
+    }
+    
+    .btn-custom {
+        background-color: #3498db !important; 
+        border-color: #3498db !important;
+        font-weight: 500;
+    }
+    .btn-custom:hover {
+        background-color: #2980b9 !important;
+    }
+    
+    .login-form {
+        text-align: left; 
+    }
+    .login-form p {
+        margin-bottom: 15px;
+    }
+    .login-form label {
+        font-weight: 600;
+        color: #2c3e50;
+        margin-bottom: 5px;
+        display: inline-block;
+    }
+    
+    .login-form input[type="text"],
+    .login-form input[type="password"],
+    .login-form input[type="email"] {
+        display: block;
+        width: 100%;
+        padding: 10px 15px;
+        font-size: 1rem;
+        color: #212529;
+        background-color: #f8f9fa;
+        border: 1px solid #ced4da;
+        border-radius: 6px;
+        transition: border-color .15s ease-in-out, box-shadow .15s ease-in-out;
+    }
+    
+    .login-form input[type="text"]:focus,
+    .login-form input[type="password"]:focus,
+    .login-form input[type="email"]:focus {
+        border-color: #3498db;
+        outline: 0;
+        background-color: #fff;
+        box-shadow: 0 0 0 0.25rem rgba(52, 152, 219, 0.25);
+    }
+    
+    .login-form input[type="checkbox"] {
+        margin-left: 8px;
+        transform: scale(1.2);
+        cursor: pointer;
+    }
+</style>
+
+<div class="container mt-5 mb-5">
+    <div class="row justify-content-center">
+        <div class="col-md-5">
+            <div class="card shadow-lg border-0 rounded-3">
+                <div class="card-header card-header-custom text-white text-center py-3">
+                    <h4 class="mb-0">Đăng nhập</h4>
+                </div>
+                <div class="card-body login-form px-4 py-4">
+                    <p class="text-center mb-4 text-muted" style="text-align: center !important;">
+                        Chưa có tài khoản? Vui lòng <a href="{% url 'account_signup' %}" class="text-decoration-none">Đăng ký</a>.
+                    </p>
+
+                    <form method="POST" action="{% url 'account_login' %}">
+                        {% csrf_token %}
+                        
+                        {{ form.as_p }}
+                        
+                        {% if redirect_field_value %}
+                        <input type="hidden" name="{{ redirect_field_name }}" value="{{ redirect_field_value }}" />
+                        {% endif %}
+                        
+                        <div class="d-grid gap-2 mt-4">
+                            <button class="btn btn-custom text-white py-2 rounded-3" type="submit">Đăng nhập hệ thống</button>
+                        </div>
+                        
+                        <div class="text-center mt-3" style="text-align: center !important;">
+                            <a href="{% url 'account_reset_password' %}" class="text-decoration-none text-muted"><small>Bạn quên mật khẩu?</small></a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        var passwordInput = document.getElementById("id_password");
+        
+        if (passwordInput) {
+            
+            var toggleWrapper = document.createElement("div");
+            toggleWrapper.style.marginTop = "8px";
+            toggleWrapper.style.marginBottom = "15px";
+            toggleWrapper.innerHTML = `
+                <input type="checkbox" id="showPasswordToggle" style="cursor: pointer; transform: scale(1.1); margin-right: 5px;">
+                <label for="showPasswordToggle" style="cursor: pointer; font-weight: normal; font-size: 0.9rem; color: #555;">Hiển thị mật khẩu</label>
+            `;
+            
+            passwordInput.parentNode.insertBefore(toggleWrapper, passwordInput.nextSibling);
+
+            document.getElementById("showPasswordToggle").addEventListener("change", function() {
+                if (this.checked) {
+                    passwordInput.type = "text"; 
+                } else {
+                    passwordInput.type = "password"; 
+                }
+            });
+        }
+    });
+</script>
+{% endblock content %}

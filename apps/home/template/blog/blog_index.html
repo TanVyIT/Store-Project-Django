@@ -1,0 +1,50 @@
+{% extends 'page/base.html' %}
+
+{% block content %}
+    <h2>Danh sách bài viết của tôi</h2>
+    
+    {% if posts %}
+        <div class="post-list">
+            {% for post in posts %}
+                <div class="post-item" style="border-bottom: 1px solid #ccc; padding-bottom: 20px; margin-bottom: 20px;">
+                    <h3><a href="/blog/{{ post.id }}/">{{ post.title }}</a></h3>
+                    <p><small>Đăng ngày: {{ post.date|date:"d/m/Y" }}</small></p>
+
+                    {% if post.image %}
+                        <div class="post-image">
+                            <img src="{{ post.image.url }}" alt="{{ post.title }}" style="max-width: 300px; display: block; margin-bottom: 10px;">
+                        </div>
+                    {% endif %}
+
+                    {% if post.audio %}
+                        <div class="post-audio" style="margin-bottom: 10px;">
+                            <p><b>Nghe nhạc:</b></p>
+                            <audio controls>
+                                <source src="{{ post.audio.url }}" type="audio/mpeg">
+                                Trình duyệt của bạn không hỗ trợ phát âm thanh.
+                            </audio>
+                        </div>
+                    {% endif %}
+
+                    {% if post.video %}
+                        <div class="post-video">
+                            <p><b>Xem video:</b></p>
+                            <video width="400" controls>
+                                <source src="{{ post.video.url }}" type="video/mp4">
+                                Trình duyệt của bạn không hỗ trợ xem video này.
+                            </video>
+                        </div>
+                    {% endif %}
+
+                    <p>{{ post.body|truncatewords:30 }}</p>
+                    <a href="/blog/{{ post.id }}/">Xem chi tiết...</a>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p style="color: red; font-weight: bold;">
+            LỖI: Chưa có bài viết trong Database HOẶC biến 'posts' chưa được View gửi sang!
+        </p>
+    {% endif %}
+
+{% endblock %}
